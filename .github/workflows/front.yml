@@ -141,7 +141,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           repository: ${{ env.GITOPS_REPO }}
-          token: ${{ secrets.GITOPS_TOKEN }}   # PAT fine-grained, Contents: Read and write sur staybook-gitops
+          ssh-key: ${{ secrets.GITOPS_DEPLOY_KEY }}   # Clé dédiée au seul dépôt GitOps
 
       - name: Changer le tag du front dans overlays/dev
         run: |
